@@ -1,0 +1,691 @@
+:root {
+  --bg: white;
+  --text: black;
+  --muted: #4e5a61; /* per sottotitoli */
+  --accent: #2ec4c6;  /* pulsante navbar attivo */
+  --accent-soft: rgba(46, 196, 198, 0.18); /* per chip / ghost button */
+  --accent-strong: rgba(46, 196, 198, 0.9); /* per H3 e testo colorato */
+  --card: white; /* sfondo card e box */
+  --text-muted-strong: rgba(27, 36, 43, 0.6); /* per H2 */
+  --border-light: rgba(27, 36, 43, 0.08);  /* bordi navbar/footer */
+  --shadow: 0 16px 40px rgba(27, 36, 43, 0.12);  /* ombre card e menu mobile */
+  --font-main: "Poppins", "Century Gothic", Arial, sans-serif;
+  --radius-pill: 999px;
+  --max-text: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* per gli href */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+img {
+  max-width: 100%; 
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+
+.site-header {
+  position: sticky;  /* resta attaccato in alto con scroll */
+  top: 0;            /* resta attaccato in alto con scroll */
+  z-index: 100;       /* opra agli altri elem */
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid var(--border-light); /* linea sottile sotto l’header */
+}
+
+/* Bottone nascosto solo per screen reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* parte Logo della nav */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.logo {
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+/* stile della lista del menu */
+.nav-menu {
+  list-style: none; /*no pallini*/
+  margin: 0;
+  padding: 0;
+  display: flex;  /*in riga*/
+  gap: 18px;  /*spazio tra uno e l'altro*/
+}
+
+/* stile della link del menu */
+.nav-link {
+  padding: 6px 10px;   /*spazio intorno al testo*/
+  border-radius: var(--radius-pill); /*tondo*/
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover, /*ci passo sopra*/
+.nav-link:focus-visible {     /*ink è selezionato da tastiera (accessibilità)*/
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav-link.active {  /*quando un link ha classe active, sfondo diventa ..e il testo diventa ..*/
+  background: var(--accent);
+  color: white;
+}
+
+/* menu hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Linee menu hamburger */
+.bar {
+  width: 24px;
+  height: 2px;
+  background: var(--text); /* colore Linee */
+  border-radius: 2px;
+}
+
+
+/* Linee menu hamburger ACTIVE */
+.nav-toggle.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.section {
+  padding: 120px 20px;
+}
+
+/* Home/About/Area/contact */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* Profile= Home */
+.profile {
+  padding-top: 110px;
+}
+
+.profile-content {
+  display: grid;
+  gap: 30px;
+  justify-items: center;
+}
+
+.profile-top {
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 0;
+}
+
+.profile-top img {
+  width: min(100%, 320px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.profile-text {
+  display: grid;
+  gap: 18px;
+  text-align: center;
+  justify-items: center;
+  max-width: var(--max-text);
+}
+
+
+h1 {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 12px 0 16px;
+}
+
+h2 {
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 500;
+  color: var(--text-muted-strong);
+  margin: 0 0 48px;
+  text-align: center;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-top: -24px;
+  margin-bottom: 32px;
+}
+
+h3 {
+  font-weight: 500;
+  color: var(--accent-strong);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+
+.accent-text {
+  color: var(--accent-strong);
+}
+
+.about-title {
+  font-size: clamp(1.6rem, 2.8vw, 2rem);
+  margin-top: 16px;
+}
+
+.subtitle {
+  font-size: 1.35rem;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.subtitle-box {
+  font-size: 1.35rem;
+  color: var(--muted);
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 0 30px rgba(46, 196, 198, 0.2);
+  display: inline-block;
+}
+
+.subtitle-main {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.subtitle-sub {
+  display: inline-block;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.subtitle-text {
+  color: var(--muted);
+  margin: 16px auto 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.about-section {
+  margin-top: 20px;
+  margin-bottom: 70px;
+  text-align: center;
+}
+
+.about-section p {
+  max-width: var(--max-text);
+  margin: 0 auto;
+  text-align: justify;
+}
+
+/* direttive contenitore skills con chip*/
+.skills {
+  margin-top: 24px;
+  margin-bottom: 35px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: var(--max-text);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-section .skills {
+  margin-bottom: 80px;
+}
+
+/* come è fatta la chip*/
+.chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+/* direttive contenitore skills con chip nella card*/
+.card .skills {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+/* come è fatta la chip nella card*/
+.card .chip {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* disposizione GRID (colonne) per card in generale */
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* attivazione ombreggiatura card*/
+.card:hover {
+  box-shadow: 0 18px 35px rgba(30, 41, 47, 0.25);
+}
+
+/* bottone dentro card*/
+.card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+
+/* tutti bottoni*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* bottone invia*/
+.btn.primary {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(46, 196, 198, 0.35);
+}
+
+/* attiva bottone invia*/
+.btn.primary:hover {
+  transform: translateY(-2px); /* solleva in alto di 2px*/
+}
+
+/* bottone progetti*/
+.btn.progetti {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+/* attiva bottone progetti*/
+.btn.progetti:hover {
+  background: var(--accent-soft);
+}
+
+/* form contatto generale*/
+.contact-form {
+  display: grid; /* griglia verticale*/
+  gap: 18px;
+  max-width: 560px; /* larghezza non oltre ..*/
+  margin: 0 auto;   /* centra form*/
+  text-align: center;  /* "ivia" e "risposta di successo" NO CAMPI*/
+  justify-items: center;
+}
+
+/* campi "NeC"/"Email"/"messaggio*/
+.field {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;  /* testi campi "NeC"/"Email"/"messaggio"*/
+}
+
+/* ettichette "NeC"/"Email"/"messaggio"*/
+.field label {
+  font-size: 0.9rem;
+  color: #8a939a;
+}
+
+#contact {
+  text-align: center;
+}
+
+input,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid rgba(27, 36, 43, 0.18);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* con click dentro ad un campo di FORM per scrivere*/
+input:focus,
+textarea:focus {
+  outline: none;  /* no bordo di defaul*/
+  border-color: var(--accent); /* cambia colore bordo verde*/
+  box-shadow: 0 0 0 3px rgba(46, 196, 198, 0.28); /* ombreggiatura al bordo*/
+}
+
+.error {
+  color: #c62828;
+  min-height: 18px;
+}
+
+/* risposta di successo del form*/
+.form-success {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 20px;
+  margin: 0;
+}
+
+.footer {
+  padding: 24px 20px 40px;
+  background: rgba(48, 170, 172, 0.6);
+  color: white;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  color: white;
+}
+
+.footer-content p {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.social {
+  display: flex;
+  gap: 16px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 1.05rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* attivazione icone social*/
+.social-link:hover,
+.social-link:focus-visible {
+  color: #d8fffd;             /* colora*/
+  transform: translateY(-1px);  /* alza*/
+}
+
+/* ANIMAZIONE SCROLLING*/
+
+
+.reveal {
+  opacity: 0;                    /* da invisibile*/
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+
+/* appare e torna in posizione normale*/
+.reveal.visible {        /* !! JS con IntersectionObserver.*/
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* spostamento reveal più grande*/
+.slide-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* sale dal basso e diventa visibile*/
+.slide-up.in-view {       /* !! JS con IntersectionObserver.*/
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TABLET: 2 colonne */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+/* MOBILE: <= 600px */
+@media (max-width: 900px) {
+  .section {
+    padding: 110px 20px;
+  }
+
+  #about {
+    padding-top: 140px;
+    padding-bottom: 140px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* card in una colonna */
+  }
+
+  .profile-top img {
+    width: min(100%, 240px);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 3.2rem);
+  }
+
+  .subtitle-box {
+    padding: 16px 18px;
+  }
+}
+
+/* MOBILE: attiva menu hamburger */
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    right: 16px;
+    top: 64px;
+    flex-direction: column;
+    background: var(--bg);
+    backdrop-filter: blur(10px);
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET: >= 768px */
+@media (min-width: 768px) {
+  .navbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .profile-top img {
+    width: min(100%, 300px);
+  }
+}
+
+/* TABLET/LAPTOP: >= 1024px */
+@media (min-width: 1024px) {
+  .container,
+  .navbar {
+    max-width: 1200px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+  }
+
+  h1 {
+    font-size: clamp(3rem, 4.5vw, 4rem);
+  }
+
+  .subtitle-box {
+    padding: 20px 24px;
+  }
+}
+
+/* DESKTOP LARGE: >= 1440px */
+@media (min-width: 1440px) {
+  .container,
+  .navbar {
+    max-width: 1320px;
+  }
+
+  .grid {
+    gap: 28px;
+  }
+
+  h1 {
+    font-size: clamp(3.2rem, 4vw, 4.4rem);
+  }
+}
+
+/* TABLET LANDSCAPE: 768px–900px */
+@media (orientation: landscape) and (min-width: 768px) and (max-width: 900px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .profile-top img {
+    width: min(100%, 260px);
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+  }
+
+  .subtitle-box {
+    padding: 18px 20px;
+  }
+}
+
+/* MOBILE LANDSCAPE: <= 767px */
+@media (orientation: landscape) and (max-width: 767px) {
+  .section {
+    padding: 90px 20px;
+  }
+
+  #about {
+    padding-top: 140px;
+    padding-bottom: 140px;
+    padding-left: 160px;
+    padding-right: 160px;
+  }
+
+  .profile-top img {
+    width: min(100%, 200px);
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3rem);
+  }
+
+  .subtitle-box {
+    padding: 14px 16px;
+  }
+}
